@@ -42,7 +42,7 @@ Each of these records a decision that is yours.
 | `attendedDecisions` | `relay` | With a person present: `relay`, the agent runs a decision's command after your yes in the conversation; `prompt`, a permission prompt signs it |
 | `unattendedDecisions` | `wait` | With nobody present: `wait`, the item waits for a person; `count`, the agent's decision counts; `validator`, the validator decides under a named rule |
 | `unattendedPolicyChanges` | `never` | `validator` lets the validator lower one of eight caps where nobody watches, never raise one |
-| `allowSkips` | `["e2e"]` | What may be skipped. Gates are mandatory unless a person lists one here; a test-first step is skipped only where `tdd` is listed |
+| `allowSkips` | `["e2e"]` | What may be skipped. Gates are mandatory unless a person lists one here; a test-first step is skipped only where `tdd` is listed. An entry `<gate>@<path>` (`test@scripts`) allows the skip of that gate at that target alone, taken with `crew skip <id> <gate> --target <path>` |
 | `standingE2eSkip` | none | Your one decision that the e2e gate is skipped on every item while the project cannot run it |
 | `requiredGates` | `[]` | Gates required on every item |
 | `judgementGates` | `[]` | Judgement gates planned on every item |
@@ -57,7 +57,7 @@ Each of these records a decision that is yours.
 | `ui.lint.disabled` | `[]` | Rules of the design lint a person turned off |
 | `design` | `pictures: false`, `imageTool: null` | The search of open picture archives and the image tool, off until set |
 
-`team`: `template` `core`, `always` `[]`, `specialists` `[]`, `maxExperts` 3, `maxValidationRounds` 2, `maxJudgementRounds` 2, `maxGateRounds` 2, `continuations` `ask` (`granted` is a standing grant of every round past a cap, each on record).
+`team`: `template` `core`, `always` `[]`, `specialists` `[]`, `maxExperts` 3, `maxValidationRounds` 2, `maxJudgementRounds` 2, `maxGateRounds` 2, `continuations` `ask` (`granted` is a standing grant of every round past a cap, each on record), `leads` `risk` (the QA and security leads sit on the standard route only with a risk area; `standard` seats them on every standard item, ADR 0035).
 
 `mail`: `workspace` and `name` unset, `accept` `["question", "notice"]`, `open` `read-only`, `maxConcurrent` 2, `maxHops` 2, `maxTurns` 40, `maxMinutes` 30, `maxParties` 4, `worktrees` `..`.
 
